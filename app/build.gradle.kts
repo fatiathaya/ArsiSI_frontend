@@ -41,19 +41,38 @@ android {
 
 dependencies {
 
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.ui)
-    implementation(libs.androidx.ui.graphics)
-    implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.androidx.material3)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.ui.test.junit4)
-    debugImplementation(libs.androidx.ui.tooling)
-    debugImplementation(libs.androidx.ui.test.manifest)
+    dependencies {
+
+        // --- Dependency Bawaan (JANGAN DIHAPUS) ---
+        implementation(libs.androidx.core.ktx)
+        implementation(libs.androidx.lifecycle.runtime.ktx)
+        implementation(libs.androidx.activity.compose)
+        implementation(platform(libs.androidx.compose.bom))
+        implementation(libs.androidx.ui)
+        implementation(libs.androidx.ui.graphics)
+        implementation(libs.androidx.ui.tooling.preview)
+        implementation(libs.androidx.material3)
+
+        // --- TAMBAHAN WAJIB (Salin bagian ini dengan teliti) ---
+
+        // 1. Untuk Navigasi (memperbaiki error NavController, NavHost)
+        implementation("androidx.navigation:navigation-compose:2.8.3")
+
+        // 2. Untuk ViewModel (memperbaiki error viewModel(), collectAsState)
+        implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
+
+        // 3. Untuk Icon Tambahan (memperbaiki error Icons.Default.FilterList)
+        implementation("androidx.compose.material:material-icons-extended:1.7.4")
+
+        // --------------------------------------------------------------
+
+        // --- Testing Bawaan (JANGAN DIHAPUS) ---
+        testImplementation(libs.junit)
+        androidTestImplementation(libs.androidx.junit)
+        androidTestImplementation(libs.androidx.espresso.core)
+        androidTestImplementation(platform(libs.androidx.compose.bom))
+        androidTestImplementation(libs.androidx.ui.test.junit4)
+        debugImplementation(libs.androidx.ui.tooling)
+        debugImplementation(libs.androidx.ui.test.manifest)
+    }
 }
